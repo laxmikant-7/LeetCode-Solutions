@@ -10,14 +10,17 @@
  */
 class Solution {
 public:
-    ListNode* reverseList(ListNode* head) {
-        if(head==NULL || head->next==NULL){
-            return head;
-        }
-        ListNode* newNode=reverseList(head->next);
-        ListNode* front=head->next;
-        front->next=head;
+    ListNode* solve(ListNode* head){
+        if(!head || !head->next) return head;
+
+        ListNode* newhead=solve(head->next);
+        ListNode* temp=head->next;
+        temp->next=head;
         head->next=NULL;
-        return newNode;
+        return newhead;
+    }
+    ListNode* reverseList(ListNode* head) {
+        return solve(head);
+        
     }
 };
