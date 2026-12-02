@@ -2,7 +2,7 @@ class Solution {
 public:
     int find(int i,vector<int> &p){
         if(i==p[i]) return i;
-        return find(p[i],p);
+        return p[i]=find(p[i],p);
     }
     void unioon(int a,int b,vector<int> &p){
         int ap=find(a,p);
