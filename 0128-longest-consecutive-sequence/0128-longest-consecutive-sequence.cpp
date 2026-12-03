@@ -5,14 +5,16 @@ public:
         return p[a]=find(p[a],p);
     }
     void unioon(int a,int b,vector<int> &p,vector<int> &sz){
-        int ap=find(a,p);
-        int bp=find(b,p);
+            int ap = find(a, p);
+            int bp = find(b, p);
 
-        if(ap!=bp){
-            p[bp]=ap;
-            sz[ap]+=sz[bp];
-        }
-        return;
+            if (ap == bp) return;
+
+            if (sz[ap] < sz[bp])
+                swap(ap, bp);
+
+            p[bp] = ap;
+            sz[ap] += sz[bp];
     }
     int longestConsecutive(vector<int>& nums) {
         if(nums.empty()) return 0;
