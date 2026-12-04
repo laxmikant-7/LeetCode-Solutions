@@ -1,21 +1,21 @@
 class Solution {
 public:
-    bool isSetBit(int n,int i){
-        return (n&(1<<i));
+    void solve(int i,vector<int> &temp,vector<vector<int>> &ans,int n,vector<int> &nums){
+        if(i==n){
+            ans.push_back(temp);
+            return;
+        }
+        temp.push_back(nums[i]);
+        solve(i+1,temp,ans,n,nums);
+        temp.pop_back();
+        solve(i+1,temp,ans,n,nums);
+        return;
     }
     vector<vector<int>> subsets(vector<int>& nums) {
         int n=nums.size();
         vector<vector<int>> ans;
-        int subsets=1<<n;
-        for(int i=0;i<subsets;i++){
-            vector<int> temp;
-            for(int j=0;j<n;j++){
-                if(isSetBit(i,j)){
-                    temp.push_back(nums[j]);
-                }
-            }
-            ans.push_back(temp);
-        }
+        vector<int> temp;
+        solve(0,temp,ans,n,nums);
         return ans;
     }
 };
