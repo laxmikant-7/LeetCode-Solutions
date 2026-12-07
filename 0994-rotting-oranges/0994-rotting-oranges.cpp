@@ -3,42 +3,46 @@ public:
     int orangesRotting(vector<vector<int>>& grid) {
         int m=grid.size();
         int n=grid[0].size();
-        vector<vector<int>> vis(m,vector<int>(n,0));
+
+        int time=0;
+        bool present=false;
+
         queue<pair<int,int>> q;
-        int dx[]={-1,0,1,0};
-        int dy[]={0,1,0,-1};
-        int time=-1;
         for(int i=0;i<m;i++){
             for(int j=0;j<n;j++){
-                if(grid[i][j]==2){
-                    vis[i][j]=1;
-                    q.push({i,j});
-                }
+                if(grid[i][j]==2) q.push({i,j});
+                if(grid[i][j]==1) present=true;
             }
         }
+        if(q.empty() && present) return -1;
+        if(q.empty() && !present) return 0;
+
         while(!q.empty()){
             int sz=q.size();
+            time++;
             while(sz--){
-                int x=q.front().first;
-                int y=q.front().second;
-                q.pop();
-                for(int k=0;k<4;k++){
-                    int nx=x+dx[k];
-                    int ny=y+dy[k];
-                    if(nx>=0 && nx<m && ny>=0 && ny<n && !vis[nx][ny] && grid[nx][ny]==1){
-                        grid[nx][ny]=2;
-                        vis[nx][ny]=1;
-                        q.push({nx,ny});
-                    }
+            int i=q.front().first;
+            int j=q.front().second;
+            q.pop();
+
+            vector<pair<int,int>> temp={{0,1},{0,-1},{1,0},{-1,0}};
+
+            for(auto &p:temp){
+                int ni=i+p.first;
+                int nj=j+p.second;
+
+                if(ni>=0 && ni<m && nj>=0 && nj<n && grid[ni][nj]==1){
+                    grid[ni][nj]=2;
+                    q.push({ni,nj});
                 }
             }
-            time++;
+            }
         }
         for(int i=0;i<m;i++){
             for(int j=0;j<n;j++){
                 if(grid[i][j]==1) return -1;
             }
         }
-        return (time==-1)?0:time;
+        return time-1;
     }
 };
