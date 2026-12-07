@@ -1,31 +1,45 @@
 class Solution {
 public:
-    void dfs(int src,unordered_map<int,vector<int>> &m,vector<int> &vis){
-        vis[src]=1;
-        for(auto nigh:m[src]){
-            if(!vis[nigh]){
-                dfs(nigh,m,vis);
-            }
-        }
-    }
-    int findCircleNum(vector<vector<int>>& isConnected) {
-        int n=isConnected.size();
-        unordered_map<int,vector<int>> m;
-        for(int i=0;i<n;i++){
-            for(int j=0;j<n;j++){
-                if(isConnected[i][j]){
-                    m[i].push_back(j);
+    void bfs(int start,unordered_map<int,vector<int>> &adj,vector<int> &vis){
+        vis[start]=1;
+        queue<int> q;
+        q.push(start);
+        while(!q.empty()){
+            int sz=q.size();
+            while(sz--){
+                int node=q.front();
+                q.pop();
+                for(auto neigh:adj[node]){
+                    if(!vis[neigh]){
+                        q.push(neigh);
+                        vis[neigh]=1;
+                    }
                 }
             }
         }
-        int count=0;
-        vector<int> vis(n,0);
+        return;
+    }
+    int findCircleNum(vector<vector<int>>& edges) {
+        int n=edges.size();
+
+        unordered_map<int,vector<int>> adj;
+
         for(int i=0;i<n;i++){
-            if(!vis[i]){
-                count++;
-                dfs(i,m,vis);
+            for(int j=0;j<n;j++){
+                if(edges[i][j]==1 && i!=j){
+                    adj[i+1].push_back(j+1);
+                }
             }
         }
-        return count;
+        vector<int> vis(n+1,0);
+
+        int ans=0;
+        for(int i=1;i<=n;i++){
+            if(!vis[i]){
+                bfs(i,adj,vis);
+                ans++;
+            }
+        }
+        return ans;
     }
 };
