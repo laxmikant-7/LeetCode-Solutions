@@ -1,36 +1,41 @@
 class Solution {
-public: 
+public:
     vector<vector<int>> updateMatrix(vector<vector<int>>& mat) {
         int n=mat.size();
         int m=mat[0].size();
-        vector<vector<int>> ans(n,vector<int>(m));
-        vector<vector<int>> vis(n,vector<int>(m));
-        queue<pair<pair<int,int>,int>> q;
+        queue<pair<int,int>> q;
+        vector<vector<int>> vis(n,vector<int>(m,0));
+
         for(int i=0;i<n;i++){
             for(int j=0;j<m;j++){
                 if(mat[i][j]==0){
+                    q.push({i,j});
                     vis[i][j]=1;
-                    q.push({{i,j},0});
                 }
             }
         }
-        int drow[]={-1,0,1,0};
-        int dcol[]={0,1,0,-1};
+        
+        vector<pair<int,int>> dir={{0,1},{0,-1},{-1,0},{1,0}};
+        int d=0;
         while(!q.empty()){
-            int r=q.front().first.first;
-            int c=q.front().first.second;
-            int dist=q.front().second;
-            ans[r][c]=dist;
+            int sz=q.size();
+            while(sz--){
+            int i=q.front().first;
+            int j=q.front().second;
             q.pop();
-            for(int k=0;k<4;k++){
-                int nrow=r+drow[k];
-                int ncol=c+dcol[k];
-                if(nrow>=0 && nrow<n && ncol>=0 && ncol<m && !vis[nrow][ncol]){
-                    vis[nrow][ncol]=1;
-                    q.push({{nrow,ncol},dist+1});
+            for(auto &p:dir){
+                int ni=i+p.first;
+                int nj=j+p.second;
+                if(ni>=0 && ni<n && nj>=0 && nj<m && !vis[ni][nj]){
+                    vis[ni][nj]=true;
+                    mat[ni][nj]=d+1;
+                    q.push({ni,nj});
                 }
+
             }
+            }
+            d++;
         }
-        return ans;
+        return mat;
     }
 };
