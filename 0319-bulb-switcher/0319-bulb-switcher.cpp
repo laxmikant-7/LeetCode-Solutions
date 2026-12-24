@@ -1,10 +1,9 @@
 class Solution {
 public:
     int bulbSwitch(int n) {
-        int ans=0;
-        for(int i=1;i*i<=n;i++){
-            ans++;
+        int i=1;
+        for(;i*i<=n;i++){
         }
-        return ans;
+        return i-1;
     }
 };
