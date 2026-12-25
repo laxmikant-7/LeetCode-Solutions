@@ -1,22 +1,14 @@
 class Solution {
 public:
-// int solve(int n,vector<int> &dp){
-//     if(n<=2) return n;
-//     if(dp[n]!=-1) return dp[n];
-//     return dp[n]=solve(n-1,dp)+solve(n-2,dp);
-
-// }
+    int dp[46];
+    int solve(int n){
+        if(n==0) return 1;
+        if(n<0) return 0;
+        if(dp[n]!=-1) return dp[n];
+        return dp[n]=solve(n-1)+solve(n-2);
+    }
     int climbStairs(int n) {
-        if(n<=2) return n;
-        // vector<long long> dp(n+1,-1);
-        int pre2=1;
-        int pre1=2;
-        for(int i=3;i<=n;i++){
-            int curr=pre1+pre2;
-            pre2=pre1;
-            pre1=curr;
-        }
-        return (int)pre1;
-       // return solve(n,dp);
+        memset(dp,-1,sizeof(dp));
+        return solve(n);
     }
 };
