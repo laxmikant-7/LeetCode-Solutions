@@ -13,12 +13,14 @@ public:
         // memset(dp,-1,sizeof(dp));
         // int val2=solve(1,cost,n);
         // return min(val1,val2);
-        vector<int> dp(n,0);
-        dp[n-1]=cost[n-1];
-        dp[n-2]=cost[n-2];
+        //vector<int> dp(n,0);
+        int prev2=cost[n-1];
+        int prev1=cost[n-2];
         for(int i=n-3;i>=0;i--){
-            dp[i]=cost[i]+min(dp[i+1],dp[i+2]);
+            int curr=cost[i]+min(prev1,prev2);
+            prev2=prev1;
+            prev1=curr;
         }
-        return min(dp[0],dp[1]);
+        return min(prev1,prev2);
     }
 };
