@@ -1,27 +1,19 @@
 class Solution {
 public:
-    // int find(int i,vector<int> &nums,vector<int> &dp){
-    //     if(i>=nums.size()-1) return 0;
-    //     if(i==nums.size()-1) return nums[i];
-    //     if(dp[i]!=-1) return dp[i];
-    //     int take=nums[i]+find(i+2,nums,dp);
-    //     int nontake=find(i+1,nums,dp);
-    //     return dp[i]=max(take,nontake);
-    // }
+    int dp[101];
+    int solve(int idx,vector<int> &nums){
+        if(idx==nums.size()-1){
+            return nums[idx];
+        }
+        if(idx>=nums.size()) return 0;
+        if(dp[idx]!=-1) return dp[idx];
+        int take=nums[idx]+solve(idx+2,nums);
+        int nottake=solve(idx+1,nums);
+        return dp[idx]=max(take,nottake);
+    }
     int rob(vector<int>& nums) {
         int n=nums.size();
-        // return find(0,nums,dp);
-        int p1=nums[0];
-        int p2=nums[0];
-        for(int i=1;i<n;i++){
-            int take=nums[i];
-            if(i>1) {
-                take+=p1;
-                p1=p2;
-                }
-            int nontake=p2;
-            p2=max(take,nontake);
-        }
-        return p2;
+        memset(dp,-1,sizeof(dp));
+        return solve(0,nums);
     }
 };
